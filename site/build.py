@@ -83,6 +83,12 @@ HERO_WARM_JS = (
     "if(c.saveData||/(^|-)2g$/.test(c.effectiveType||''))return;"
     "b.parentNode.classList.add('vid');"
     "v.dataset.loaded='1';v.preload='auto';v.src=v.getAttribute('data-src');v.load();"
+    # start and show the clip here, at parse time: waiting for the deferred
+    # app.js (after the stylesheet and DOMContentLoaded) left the poster
+    # frozen on screen for a second or more
+    "v.addEventListener('playing',function(){if(v.dataset.app)return;v.dataset.live='1';v.style.transition='opacity .4s ease-out';"
+    "v.style.zIndex=2;v.classList.add('on');},{once:true});"
+    "var p=v.play();if(p&&p.catch)p.catch(function(){});"
     "})();"
 )
 HERO_WARM_TAG = '<script>%s</script>' % HERO_WARM_JS

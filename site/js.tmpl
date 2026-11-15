@@ -221,6 +221,15 @@ if(mapwrap){
   var firstRevealDone=false;
   function reveal(n){
     var v=vids[n];
+    /* The inline head-start script may already have clip 1 playing and
+       visible: adopt it as is, never rewind it (that was a visible restart). */
+    if(n===0 && !firstRevealDone && v.dataset.live && !v.paused){
+      firstRevealDone=true;
+      setTimeout(function(){ v.style.transition=''; }, 500);
+      load(vids[1%vids.length]);
+      return;
+    }
+    v.dataset.app='1';                      // app.js owns this reveal; the inline head-start listener stands down
     try{ v.currentTime=0; }catch(e){}      // always enter on the first frame
     function shown(){
       /* Rule: a clip is either PLAYING or INVISIBLE. It only becomes visible
@@ -290,7 +299,12 @@ if(mapwrap){
     if(started||!eligible()) return;
     started=true;
     show(0);
-    timer=setInterval(function(){ i=(i+1)%vids.length; show(i); }, HOLD);
+    /* If the inline head-start already has clip 1 running, it is older than
+       this call: hand over when ITS hold is up, so it never reaches its last
+       frame on screen. Later clips keep the regular HOLD rhythm. */
+    var next=function(){ i=(i+1)%vids.length; show(i); };
+    var age=(vids[0].dataset.live && !vids[0].paused) ? vids[0].currentTime*1000 : 0;
+    setTimeout(function(){ next(); timer=setInterval(next, HOLD); }, Math.max(400, HOLD-age));
   }
   if(eligible()) load(vids[0]);             // warm the first clip's fetch NOW
   function kickoff(){
