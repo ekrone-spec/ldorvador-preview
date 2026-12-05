@@ -458,7 +458,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "history.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -610,7 +611,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "story.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -752,7 +754,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "itinerary.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -904,7 +907,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "privacy.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -1026,7 +1030,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "es/index.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -1487,7 +1492,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "es/history.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -1639,7 +1645,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "es/story.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -1781,7 +1788,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "es/itinerary.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -1933,7 +1941,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "es/privacy.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -2055,7 +2064,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "nl/index.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -2516,7 +2526,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "nl/history.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -2668,7 +2679,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "nl/story.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -2810,7 +2822,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "nl/itinerary.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -2962,7 +2975,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "nl/privacy.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -3084,7 +3098,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "he/index.html": [
 "0|html|id=|class=|attrs=dir,lang|refs=",
@@ -3543,7 +3558,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "he/history.html": [
 "0|html|id=|class=|attrs=dir,lang|refs=",
@@ -3695,7 +3711,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "he/story.html": [
 "0|html|id=|class=|attrs=dir,lang|refs=",
@@ -3837,7 +3854,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "he/itinerary.html": [
 "0|html|id=|class=|attrs=dir,lang|refs=",
@@ -3989,7 +4007,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "he/privacy.html": [
 "0|html|id=|class=|attrs=dir,lang|refs=",
@@ -4111,7 +4130,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "groups/index.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -4196,7 +4216,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "terms.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -4397,7 +4418,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "groups/temple-beth-elohim/index.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -4762,7 +4784,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "groups/temple-beth-elohim/reserve/index.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -5016,7 +5039,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../../../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../../../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "groups/temple-beth-elohim/reserved/index.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -5116,7 +5140,8 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../../../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../../../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ],
 "groups/temple-beth-elohim/details/index.html": [
 "0|html|id=|class=|attrs=lang|refs=",
@@ -5263,6 +5288,7 @@
 "6|span|id=yr|class=|attrs=id|refs=",
 "6|a|id=|class=|attrs=href|refs=",
 "5|span|id=|class=|attrs=|refs=",
-"2|script|id=|class=|attrs=defer,src|refs=../../../assets/app.js?v=1144da6554"
+"2|script|id=|class=|attrs=defer,src|refs=../../../assets/app.js?v=1144da6554",
+"2|script|id=|class=|attrs=data-cf-beacon,src,type|refs=https://static.cloudflareinsights.com/beacon.min.js"
 ]
 }

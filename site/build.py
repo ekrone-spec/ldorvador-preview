@@ -36,11 +36,25 @@ def W(p, s):
     # LDV_OUT_DIR: full_test.py builds into a temp dir; unset = normal build
     full = os.path.join(os.environ.get('LDV_OUT_DIR') or D, p)
     os.makedirs(os.path.dirname(full), exist_ok=True)
+    if (CF_BEACON and p.endswith('.html') and '</body>' in s
+            and not p.endswith(('print.html', 'home_selfcontained.html'))):
+        i = s.rfind('</body>')
+        s = s[:i] + CF_BEACON + s[i:]
     open(full, 'w', encoding='utf-8').write(s)
 
 # Production by default. For a preview build: PROD=0 SITE=<url> python3 build.py
 SITE = os.environ.get('SITE', 'https://www.ldorvadortravel.com').rstrip('/')
 PROD = os.environ.get('PROD', '1') == '1'
+
+# Cloudflare Web Analytics (cookieless; matches the privacy page). The token
+# is the public site tag from Cloudflare > Web Analytics > the site's JS
+# snippet. Production only; empty = no beacon and no CSP allowance.
+CF_ANALYTICS_TOKEN = '3bea73561cc84dc39500fe00373f39e7'
+CF_BEACON = ('<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+             'data-cf-beacon=\'{"token": "%s"}\'></script>' % CF_ANALYTICS_TOKEN
+             ) if (PROD and CF_ANALYTICS_TOKEN) else ''
+CSP_SCRIPT_EXTRA = ' https://static.cloudflareinsights.com' if CF_BEACON else ''
+CSP_CONNECT_EXTRA = ' https://cloudflareinsights.com' if CF_BEACON else ''
 # Cloudflare Turnstile site key for the group interest form. Default is
 # Cloudflare's documented always-pass test key; override with the real
 # site key in production.
@@ -241,11 +255,11 @@ for code in LOCALES:
 META = {
 'en': {
  'index.html':     ("L'Dor Vador | Jewish Heritage Travel to Curaçao",
-   "L'Dor Vador is a Jewish Heritage Travel company in Curaçao. We curate journeys through 375 years of Jewish Atlantic history, connecting travelers with local academics, cultural experts, and community members."),
+   "L'Dor Vador Travel curates Jewish heritage journeys in Curaçao through 375 years of Jewish Atlantic history, with local academics and cultural experts."),
  'history.html':   ("A History Lesson | L'Dor Vador Jewish Heritage Travel",
-   "How Jewish life took root and flourished in Curaçao: 375 years from Samuel Cohen and Congregation Mikvé Israel to the Snoa, Beth Haim, and the Jewish Museum Curaçao."),
+   "How Jewish life took root and flourished in Curaçao: 375 years from Samuel Cohen and Congregation Mikvé Israel to the Snoa, Beth Haim, and the Jewish Museum."),
  'story.html':     ("About Us | L'Dor Vador Jewish Heritage Travel",
-   "Our origin story. L'Dor Vador was founded by Hannah Berkeley Cohen, former New York Times stringer in Havana, and Cornelis Greiwe, founder of CULTURESCAPE in Curaçao."),
+   "Our origin story. L'Dor Vador was founded by Hannah Berkeley Cohen, former New York Times stringer in Havana, and Cornelis Greiwe of CULTURESCAPE in Curaçao."),
  'itinerary.html': ("Example Itinerary | L'Dor Vador Jewish Heritage Travel",
    "A sample week in Jewish Curaçao: the sand-floor synagogue, Beth Haim, the Jewish Museum, people-to-people encounters, and Shabbat with the community."),
  'privacy.html': ("Privacy Policy | L'Dor Vador",
@@ -253,11 +267,11 @@ META = {
 },
 'es': {
  'index.html':     ("L'Dor Vador | Viajes de patrimonio judío a Curaçao",
-   "L'Dor Vador es una empresa de viajes de patrimonio judío en Curaçao. Creamos viajes por 375 años de historia judía atlántica, conectando a los viajeros con académicos locales, expertos culturales y miembros de la comunidad."),
+   "L'Dor Vador es una empresa de viajes de patrimonio judío en Curaçao. Creamos viajes por 375 años de historia judía atlántica con expertos locales."),
  'history.html':   ("Una lección de historia | L'Dor Vador",
-   "Cómo la vida judía echó raíces y floreció en Curaçao: 375 años desde Samuel Cohen y la Congregación Mikvé Israel hasta la Snoa, Beth Haim y el Museo Judío de Curaçao."),
+   "Cómo la vida judía echó raíces y floreció en Curaçao: 375 años desde Samuel Cohen y la Congregación Mikvé Israel hasta la Snoa, Beth Haim y el Museo Judío."),
  'story.html':     ("Sobre nosotros | L'Dor Vador",
-   "Nuestra historia. L'Dor Vador fue fundada por Hannah Berkeley Cohen, ex corresponsal del New York Times en La Habana, y Cornelis Greiwe, fundador de CULTURESCAPE en Curaçao."),
+   "Nuestra historia. L'Dor Vador fue fundada por Hannah Berkeley Cohen, ex corresponsal del New York Times en La Habana, y Cornelis Greiwe, de CULTURESCAPE."),
  'itinerary.html': ("Itinerario de ejemplo | L'Dor Vador",
    "Una semana de muestra en la Curaçao judía: la sinagoga de suelo de arena, Beth Haim, el Museo Judío, encuentros de persona a persona y Shabat con la comunidad."),
  'privacy.html': ("Pol\u00edtica de privacidad | L'Dor Vador",
@@ -265,27 +279,27 @@ META = {
 },
 'nl': {
  'index.html':     ("L'Dor Vador | Joodse erfgoedreizen naar Curaçao",
-   "L'Dor Vador verzorgt Joodse erfgoedreizen op Curaçao. Wij maken reizen door 375 jaar Joodse Atlantische geschiedenis en brengen reizigers in contact met lokale academici, cultuurkenners en gemeenschapsleden."),
+   "L'Dor Vador verzorgt Joodse erfgoedreizen op Curaçao. Wij maken reizen door 375 jaar Joodse Atlantische geschiedenis met lokale academici en cultuurkenners."),
  'history.html':   ("Een geschiedenisles | L'Dor Vador",
-   "Hoe het Joodse leven wortel schoot en tot bloei kwam op Curaçao: 375 jaar van Samuel Cohen en de gemeente Mikvé Israel tot de Snoa, Beth Haim en het Joods Museum Curaçao."),
+   "Hoe het Joodse leven wortel schoot en tot bloei kwam op Curaçao: 375 jaar van Samuel Cohen en gemeente Mikvé Israel tot de Snoa, Beth Haim en het Joods Museum."),
  'story.html':     ("Over ons | L'Dor Vador",
-   "Ons ontstaan. L'Dor Vador werd opgericht door Hannah Berkeley Cohen, voormalig correspondent van The New York Times in Havana, en Cornelis Greiwe, oprichter van CULTURESCAPE op Curaçao."),
+   "Ons ontstaan. L'Dor Vador is opgericht door Hannah Berkeley Cohen, oud-correspondent van The New York Times in Havana, en Cornelis Greiwe van CULTURESCAPE."),
  'itinerary.html': ("Voorbeeldreis | L'Dor Vador",
    "Een voorbeeldweek in Joods Curaçao: de synagoge met zandvloer, Beth Haim, het Joods Museum, ontmoetingen van mens tot mens en Sjabbat met de gemeente."),
  'privacy.html': ("Privacybeleid | L'Dor Vador",
-   "Hoe L'Dor Vador Travel omgaat met de weinige persoonsgegevens die worden verzameld: alleen het contactformulier, geen tracking cookies, geen verkoop van gegevens."),
+   "Hoe L'Dor Vador Travel omgaat met de weinige persoonsgegevens die worden verzameld: alleen het contactformulier, geen tracking cookies, geen gegevensverkoop."),
 },
 'he': {
  'index.html':     ("לדור ודור | טיולי מורשת יהודית לקוראסאו",
-   "לדור ודור היא חברת טיולי מורשת יהודית בקוראסאו. אנו יוצרים מסעות בני 375 שנות היסטוריה יהודית אטלנטית."),
+   "לדור ודור היא חברת טיולי מורשת יהודית בקוראסאו. אנו יוצרים מסעות בני 375 שנות היסטוריה יהודית אטלנטית, עם אקדמאים ומומחי תרבות מקומיים."),
  'history.html':   ("שיעור היסטוריה | לדור ודור",
-   "כיצד הכו החיים היהודיים שורש ופרחו בקוראסאו: 375 שנה משמואל כהן וקהילת מקווה ישראל ועד הסנואה ובית חיים."),
+   "כיצד הכו החיים היהודיים שורש ופרחו בקוראסאו: 375 שנה משמואל כהן וקהילת מקווה ישראל ועד הסנואה, בית חיים והמוזיאון היהודי של קוראסאו."),
  'story.html':     ("אודותינו | לדור ודור",
-   "הסיפור שלנו. לדור ודור נוסדה על ידי חנה ברקלי כהן וקורנליס חריווה."),
+   "הסיפור שלנו. לדור ודור נוסדה על ידי חנה ברקלי כהן, לשעבר כתבת ה-New York Times בהוואנה, וקורנליס חריווה, מייסד CULTURESCAPE בקוראסאו."),
  'itinerary.html': ("מסלול לדוגמה | לדור ודור",
-   "שבוע לדוגמה בקוראסאו היהודית: בית הכנסת עם רצפת החול, בית חיים, המוזיאון היהודי ושבת עם הקהילה."),
+   "מסלול לדוגמה של שבוע בקוראסאו היהודית: בית הכנסת עם רצפת החול, בית חיים, המוזיאון היהודי, מפגשים עם אנשי המקום ושבת עם הקהילה."),
  'privacy.html': ("\u05de\u05d3\u05d9\u05e0\u05d9\u05d5\u05ea \u05e4\u05e8\u05d8\u05d9\u05d5\u05ea | \u05dc\u05d3\u05d5\u05e8 \u05d5\u05d3\u05d5\u05e8",
-   "\u05d0\u05d9\u05da \u05dc\u05d3\u05d5\u05e8 \u05d5\u05d3\u05d5\u05e8 \u05de\u05d8\u05e4\u05dc\u05ea \u05d1\u05de\u05e2\u05d8 \u05d4\u05de\u05d9\u05d3\u05e2 \u05d4\u05d0\u05d9\u05e9\u05d9 \u05e9\u05e0\u05d0\u05e1\u05e3: \u05e4\u05e8\u05d8\u05d9 \u05d8\u05d5\u05e4\u05e1 \u05d9\u05e6\u05d9\u05e8\u05ea \u05d4\u05e7\u05e9\u05e8 \u05d1\u05dc\u05d1\u05d3, \u05dc\u05dc\u05d0 \u05e2\u05d5\u05d2\u05d9\u05d5\u05ea \u05de\u05e2\u05e7\u05d1."),
+   "כיצד לדור ודור מטפלת במעט המידע האישי שנאסף: פרטי טופס יצירת הקשר בלבד, ללא עוגיות מעקב וללא מכירת נתונים, כפי שמפורט במדיניות הפרטיות."),
 },
 }
 
@@ -890,7 +904,7 @@ def build_groups_index(listed_trips):
         body = body.replace(k, '../' + v)
 
     title = 'Group Journeys | L’Dor Vador Travel'
-    desc = 'Bespoke Jewish heritage journeys for congregations and private groups, curated by L’Dor Vador Travel.'
+    desc = 'Bespoke Jewish heritage journeys for congregations and private groups in Curaçao, curated by L’Dor Vador Travel with local experts and community members.'
     canonical = '%s/groups/' % SITE
     robots_meta = '' if PROD else '<meta name="robots" content="noindex, nofollow">'
     head = ('<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
@@ -1650,11 +1664,11 @@ W('_headers', '''/*
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com %s; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com %s%s; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; media-src 'self'; connect-src 'self' https://api.web3forms.com https://challenges.cloudflare.com%s; frame-src https://challenges.cloudflare.com; form-action 'self' https://api.web3forms.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'
 
 /assets/vid/*
   Cache-Control: public, max-age=31536000, immutable
-''' % HERO_INLINE_HASH)
+''' % (HERO_INLINE_HASH, CSP_SCRIPT_EXTRA, CSP_CONNECT_EXTRA))
 def _listed_slugs():
     gdir = os.path.join(D, 'content', 'groups')
     out = []
@@ -1672,6 +1686,71 @@ def _listed_slugs():
         out.append(g.get('slug') or fn[:-5])
     return out
 
+# <lastmod> comes from the newest git commit touching a page's own inputs
+# (body template, content JSON, locale file; never build.py, CSS/JS or
+# header/footer, which would make every page look changed on each release).
+# Omitted entirely when git is missing, the clone is shallow (Cloudflare's
+# builder), or no date is found: a wrong lastmod is worse than none.
+def _git(*args, timeout=30):
+    import subprocess
+    try:
+        r = subprocess.run(['git'] + list(args), cwd=D, capture_output=True,
+                           text=True, timeout=timeout)
+        return r.stdout.strip() if r.returncode == 0 else None
+    except Exception:
+        return None
+
+# Cloudflare Workers Builds clones at depth 1 and sets WORKERS_CI=1. There,
+# try once to fetch the full history (bounded by a timeout); if that fails
+# the clone stays shallow and lastmod is simply omitted.
+if (_git('rev-parse', '--is-shallow-repository') == 'true'
+        and os.environ.get('WORKERS_CI') == '1'):
+    _git('fetch', '--unshallow', '--quiet', timeout=90)
+
+_GIT_OK = _git('rev-parse', '--is-shallow-repository') == 'false'
+
+def _lastmod(paths):
+    """Newest YYYY-MM-DD commit date across paths (relative to D), or None."""
+    if not _GIT_OK:
+        return None
+    dates = []
+    for p in paths:
+        if not os.path.exists(os.path.join(D, p)):
+            continue
+        d = _git('log', '-1', '--format=%cs', '--', p)
+        if d and re.match(r'^\d{4}-\d{2}-\d{2}$', d):
+            dates.append(d)
+    return max(dates) if dates else None
+
+def _lm_tag(paths):
+    d = _lastmod(paths)
+    return '  <lastmod>%s</lastmod>\n' % d if d else ''
+
+def _page_inputs(code, page):
+    stem = 'home' if page == 'index.html' else page[:-len('.html')]
+    ps = [BODY[page], 'content/%s.json' % stem]
+    if code != 'en':
+        ps.append('locales/%s.json' % code)
+    return ps
+
+def _listed_group_files():
+    """(slug, content filename) for each listed trip, mirroring _listed_slugs."""
+    gdir = os.path.join(D, 'content', 'groups')
+    out = []
+    if not os.path.isdir(gdir) or os.environ.get('LDV_PLACEBO'):
+        return out
+    for fn in sorted(os.listdir(gdir)):
+        if fn.startswith('.') or not fn.endswith('.json'):
+            continue
+        try:
+            g = json.load(open(os.path.join(gdir, fn), encoding='utf-8'))
+        except Exception:
+            continue
+        if g.get('published') is False or not g.get('listed'):
+            continue
+        out.append((g.get('slug') or fn[:-5], fn))
+    return out
+
 if PROD:
     W('robots.txt', 'User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n' % SITE)
     urls = []
@@ -1679,12 +1758,15 @@ if PROD:
         alts = ''.join('  <xhtml:link rel="alternate" hreflang="%s" href="%s"/>\n'
                        % (HTMLLANG[c], page_url(c, page)) for c in LOCALES)
         for c in LOCALES:
-            urls.append(' <url>\n  <loc>%s</loc>\n%s </url>' % (page_url(c, page), alts))
+            urls.append(' <url>\n  <loc>%s</loc>\n%s%s </url>'
+                        % (page_url(c, page), _lm_tag(_page_inputs(c, page)), alts))
     # /groups/ is always indexable and in the sitemap; individual trip pages
     # join it only when their `listed` flag opts them in (see build_groups)
-    urls.append(' <url>\n  <loc>%s/groups/</loc>\n </url>' % SITE)
-    for slug in _listed_slugs():
-        urls.append(' <url>\n  <loc>%s/groups/%s/</loc>\n </url>' % (SITE, slug))
+    urls.append(' <url>\n  <loc>%s/groups/</loc>\n%s </url>' % (SITE, _lm_tag(
+        ['groups.body.html'] + ['content/groups/' + fn for _, fn in _listed_group_files()])))
+    for slug, fn in _listed_group_files():
+        urls.append(' <url>\n  <loc>%s/groups/%s/</loc>\n%s </url>' % (SITE, slug, _lm_tag(
+            ['group.body.html', 'content/groups/' + fn])))
     W('sitemap.xml',
       '<?xml version="1.0" encoding="UTF-8"?>\n'
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
